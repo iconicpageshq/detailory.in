@@ -1,0 +1,127 @@
+/* Base CSS for Shopify theme - Reset and utilities */
+
+/* CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  font-size: var(--font-size-base, 16px);
+  line-height: var(--line-height-body, 1.6);
+  color: var(--color-text, #111827);
+  background-color: var(--color-background, #ffffff);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Skip to content link */
+.skip-to-content-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000000;
+  color: #ffffff;
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 10000;
+}
+
+.skip-to-content-link:focus {
+  top: 0;
+}
+
+/* Visually hidden utility */
+.visually-hidden {
+  position: absolute !important;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  word-wrap: normal !important;
+}
+
+/* Focus styles */
+.focus-none:focus {
+  outline: none;
+}
+
+/* Container utility */
+.container {
+  width: 100%;
+  max-width: var(--page-width, 1200px);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+}
+
+/* Back to top button */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3rem;
+  height: 3rem;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.back-to-top:hover {
+  background: #1f2937;
+  transform: translateY(-2px);
+}
+
+.back-to-top:focus {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+/* Template class for body */
+.template-product {
+  /* Product page specific styles */
+}
+
+.template-collection {
+  /* Collection page specific styles */
+}
+
+.template-cart {
+  /* Cart page specific styles */
+}
+
+/* Print styles */
+@media print {
+  .skip-to-content-link,
+  .back-to-top,
+  header,
+  footer {
+    display: none !important;
+  }
+}

@@ -1,0 +1,309 @@
+<header class="header" id="shopify-section-{{ section.id }}">
+  {%- if section.settings.show_top_bar -%}
+    <div class="header__top-bar">
+      <div class="container">
+        <div class="header__top-bar-content">
+          <div class="header__top-bar-left">
+            {%- if section.settings.phone_number != blank -%}
+              <span>
+                <i class="icon-phone"></i> {{ section.settings.phone_number }}
+              </span>
+            {%- endif -%}
+            {%- if section.settings.email != blank -%}
+              <span>
+                <i class="icon-email"></i> {{ section.settings.email }}
+              </span>
+            {%- endif -%}
+          </div>
+          <div class="header__top-bar-right">
+            {%- if section.settings.top_bar_menu != blank -%}
+              {%- for link in linklists[section.settings.top_bar_menu].links -%}
+                <a href="{{ link.url }}">{{ link.title }}</a>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="header__main">
+    <div class="container">
+      <div class="header__inner">
+        <!-- Logo -->
+        <div class="header__logo">
+          <a href="{{ routes.root_url }}" class="header__logo-link">
+            {%- if section.settings.logo != blank -%}
+              <img
+                src="{{ section.settings.logo | image_url: width: 200 }}"
+                alt="{{ shop.name }}"
+                width="{{ section.settings.logo_width }}"
+                height="auto"
+                loading="eager"
+              >
+            {%- else -%}
+              <span class="header__logo-text">{{ shop.name }}</span>
+            {%- endif -%}
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        {%- if section.settings.menu != blank -%}
+          <nav class="header__nav" aria-label="Main navigation">
+            <ul class="header__nav-list">
+              {%- for link in linklists[section.settings.menu].links -%}
+                <li class="header__nav-item {% if link.links != blank %}header__nav-item--has-dropdown{% endif %}">
+                  <a href="{{ link.url }}" class="header__nav-link">
+                    {{ link.title }}
+                    {%- if link.links != blank -%}
+                      <i class="icon-chevron-down"></i>
+                    {%- endif -%}
+                  </a>
+                  {%- if link.links != blank -%}
+                    <div class="header__dropdown">
+                      <div class="header__dropdown-inner">
+                        {%- for childlink in link.links -%}
+                          <div class="header__dropdown-column">
+                            <a href="{{ childlink.url }}" class="header__dropdown-title">{{ childlink.title }}</a>
+                            {%- if childlink.links != blank -%}
+                              <ul class="header__dropdown-list">
+                                {%- for grandchildlink in childlink.links -%}
+                                  <li>
+                                    <a href="{{ grandchildlink.url }}" class="header__dropdown-link">{{ grandchildlink.title }}</a>
+                                  </li>
+                                {%- endfor -%}
+                              </ul>
+                            {%- endif -%}
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+
+        <!-- Search Bar -->
+        {%- if section.settings.show_search -%}
+          <div class="header__search">
+            <form action="{{ routes.search_url }}" method="get" class="header__search-form">
+              <input
+                type="search"
+                name="q"
+                placeholder="{{ section.settings.search_placeholder }}"
+                class="header__search-input"
+                value="{{ search.terms | escape }}"
+              >
+              <button type="submit" class="header__search-button" aria-label="Search">
+                <i class="icon-search"></i>
+              </button>
+            </form>
+          </div>
+        {%- endif -%}
+
+        <!-- Header Icons -->
+        <div class="header__icons">
+          <!-- Mobile Search Toggle -->
+          {%- if section.settings.show_search -%}
+            <button class="header__icon header__icon--search-mobile" aria-label="Toggle search" data-mobile-search-toggle>
+              <i class="icon-search"></i>
+            </button>
+          {%- endif -%}
+
+          <!-- Account -->
+          {%- if shop.customer_accounts_enabled -%}
+            <a href="{{ routes.account_url }}" class="header__icon header__icon--account" aria-label="Account">
+              <i class="icon-user"></i>
+              {%- if customer -%}
+                <span class="header__icon-label">{{ 'sections.header.account' | t }}</span>
+              {%- else -%}
+                <span class="header__icon-label">{{ 'sections.header.login' | t }}</span>
+              {%- endif -%}
+            </a>
+          {%- endif -%}
+
+          <!-- Cart -->
+          <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart" aria-label="Cart">
+            <i class="icon-cart"></i>
+            <span class="header__cart-count" data-cart-count>
+              {%- if cart.item_count > 0 -%}
+                {{ cart.item_count }}
+              {%- endif -%}
+            </span>
+          </a>
+
+          <!-- Mobile Menu Toggle -->
+          <button class="header__icon header__icon--menu" aria-label="Toggle menu" data-mobile-menu-toggle>
+            <i class="icon-menu"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search -->
+      {%- if section.settings.show_search -%}
+        <div class="header__mobile-search" data-mobile-search>
+          <form action="{{ routes.search_url }}" method="get" class="header__mobile-search-form">
+            <input
+              type="search"
+              name="q"
+              placeholder="{{ section.settings.search_placeholder }}"
+              class="header__mobile-search-input"
+              value="{{ search.terms | escape }}"
+            >
+            <button type="submit" class="header__mobile-search-button" aria-label="Search">
+              <i class="icon-search"></i>
+            </button>
+          </form>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div class="header__mobile-nav" data-mobile-nav>
+    <div class="header__mobile-nav-content">
+      {%- if section.settings.menu != blank -%}
+        <ul class="header__mobile-nav-list">
+          {%- for link in linklists[section.settings.menu].links -%}
+            <li class="header__mobile-nav-item {% if link.links != blank %}header__mobile-nav-item--has-children{% endif %}">
+              {%- if link.links != blank -%}
+                <button class="header__mobile-nav-link" data-mobile-submenu-toggle>
+                  {{ link.title }}
+                  <i class="icon-chevron-down"></i>
+                </button>
+                <ul class="header__mobile-nav-submenu" data-mobile-submenu>
+                  {%- for childlink in link.links -%}
+                    <li>
+                      <a href="{{ childlink.url }}" class="header__mobile-nav-sublink">{{ childlink.title }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- else -%}
+                <a href="{{ link.url }}" class="header__mobile-nav-link">{{ link.title }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Top Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_top_bar",
+      "label": "Show top bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone number",
+      "default": "+1 234 567 890"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "support@example.com"
+    },
+    {
+      "type": "link_list",
+      "id": "top_bar_menu",
+      "label": "Top bar menu"
+    },
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder",
+      "default": "Search products..."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "header_bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "header_text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "header_sticky",
+      "label": "Sticky header",
+      "options": [
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "scroll",
+          "label": "On scroll up"
+        },
+        {
+          "value": "never",
+          "label": "Never"
+        }
+      ],
+      "default": "always"
+    }
+  ]
+}
+{% endschema %}
+

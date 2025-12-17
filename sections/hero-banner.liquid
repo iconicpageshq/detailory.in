@@ -1,0 +1,319 @@
+<div class="hero-banner section-{{ section.id }}" id="shopify-section-{{ section.id }}">
+  {%- if section.settings.show_desktop_slider -%}
+    <div class="hero-banner__desktop hidden md:block">
+      <div class="container">
+        <swiper-container 
+          class="desktop-swiper" 
+          init="false" 
+          slides-per-view="auto" 
+          space-between="{{ section.settings.slide_spacing }}" 
+          loop="true" 
+          autoplay-delay="{{ section.settings.autoplay_delay }}" 
+          autoplay-disable-on-interaction="false">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'slide' -%}
+              <swiper-slide style="width: {{ section.settings.slide_width }}px;" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  <a href="{{ block.settings.link }}" class="hero-banner__slide-link">
+                    <img 
+                      src="{{ block.settings.image | image_url: width: 800 }}" 
+                      alt="{{ block.settings.image.alt | default: block.settings.heading }}"
+                      class="hero-banner__slide-image"
+                      loading="lazy"
+                      width="800"
+                      height="400"
+                    >
+                    {%- if block.settings.heading != blank or block.settings.text != blank -%}
+                      <div class="hero-banner__slide-content">
+                        {%- if block.settings.heading != blank -%}
+                          <h2 class="hero-banner__slide-heading">{{ block.settings.heading }}</h2>
+                        {%- endif -%}
+                        {%- if block.settings.text != blank -%}
+                          <p class="hero-banner__slide-text">{{ block.settings.text }}</p>
+                        {%- endif -%}
+                        {%- if block.settings.button_text != blank -%}
+                          <a href="{{ block.settings.link }}" class="hero-banner__slide-button">
+                            {{ block.settings.button_text }}
+                          </a>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  </a>
+                {%- endif -%}
+              </swiper-slide>
+            {%- endif -%}
+          {%- endfor -%}
+        </swiper-container>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_mobile_slider -%}
+    <div class="hero-banner__mobile md:hidden">
+      <div class="container">
+        <swiper-container 
+          class="mobile-swiper" 
+          init="false" 
+          slides-per-view="auto" 
+          space-between="{{ section.settings.mobile_slide_spacing }}" 
+          loop="true" 
+          autoplay-delay="{{ section.settings.autoplay_delay }}" 
+          autoplay-disable-on-interaction="false">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'slide' -%}
+              <swiper-slide style="width: {{ section.settings.mobile_slide_width }}px;" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  <a href="{{ block.settings.link }}" class="hero-banner__slide-link">
+                    <img 
+                      src="{{ block.settings.image | image_url: width: 600 }}" 
+                      alt="{{ block.settings.image.alt | default: block.settings.heading }}"
+                      class="hero-banner__slide-image"
+                      loading="lazy"
+                      width="600"
+                      height="300"
+                    >
+                  </a>
+                {%- endif -%}
+              </swiper-slide>
+            {%- endif -%}
+          {%- endfor -%}
+        </swiper-container>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+<style>
+  .hero-banner__desktop,
+  .hero-banner__mobile {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+  .hero-banner__slide-image {
+    width: 100%;
+    height: {{ section.settings.slide_height }}px;
+    object-fit: cover;
+    border-radius: {{ section.settings.border_radius }}px;
+  }
+  .hero-banner__slide-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    color: white;
+  }
+  .hero-banner__slide-heading {
+    font-size: {{ section.settings.heading_size }}px;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+  .hero-banner__slide-button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background: {{ section.settings.button_color }};
+    color: {{ section.settings.button_text_color }};
+    border-radius: 4px;
+    text-decoration: none;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop_slider",
+      "label": "Show desktop slider",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile_slider",
+      "label": "Show mobile slider",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "range",
+      "id": "slide_width",
+      "label": "Desktop slide width",
+      "min": 200,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 350
+    },
+    {
+      "type": "range",
+      "id": "slide_height",
+      "label": "Slide height",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "slide_spacing",
+      "label": "Slide spacing",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_slide_width",
+      "label": "Mobile slide width",
+      "min": 150,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 220
+    },
+    {
+      "type": "range",
+      "id": "mobile_slide_spacing",
+      "label": "Mobile slide spacing",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "Autoplay delay",
+      "min": 1000,
+      "max": 10000,
+      "step": 500,
+      "unit": "ms",
+      "default": 3500
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading font size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Slide Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Slide description text"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

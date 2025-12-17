@@ -1,0 +1,100 @@
+<div class="about-hero section-{{ section.id }}" id="shopify-section-{{ section.id }}">
+  <div class="container">
+    <div class="about-hero__content">
+      {%- if section.settings.title != blank -%}
+        <h1 class="about-hero__title">{{ section.settings.title }}</h1>
+      {%- else -%}
+        <h1 class="about-hero__title">{{ page.title }}</h1>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <p class="about-hero__description">{{ section.settings.description }}</p>
+      {%- elsif page.content != blank -%}
+        <div class="about-hero__description">{{ page.content }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .about-hero {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    text-align: center;
+  }
+  .about-hero__content {
+    max-width: 768px;
+    margin: 0 auto;
+  }
+  .about-hero__title {
+    font-size: {{ section.settings.title_size }}px;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    color: #111827;
+  }
+  .about-hero__description {
+    font-size: {{ section.settings.description_size }}px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "About Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "About Detailory"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title font size",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description font size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ]
+}
+{% endschema %}
+

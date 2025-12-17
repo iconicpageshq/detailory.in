@@ -1,0 +1,170 @@
+{
+  "sections": {
+    "about_hero": {
+      "type": "about-hero",
+      "settings": {
+        "title": "About Detailory",
+        "description": "Your trusted partner for premium quality fabrics. We bring you the finest collection of natural and synthetic fabrics from around the world.",
+        "title_size": 48,
+        "description_size": 20,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "about_story": {
+      "type": "about-story",
+      "settings": {
+        "heading": "Our Story",
+        "text": "<p>Detailory was founded with a simple mission: to make premium quality fabrics accessible to everyone. We believe that the foundation of great fashion starts with exceptional materials.</p><p>Starting as a small family business, we've grown to become one of the most trusted fabric suppliers in the industry. Our commitment to quality, sustainability, and customer satisfaction has been the driving force behind our success.</p><p>Today, we offer a wide range of fabrics, from luxurious silks and cottons to innovative synthetic blends, all carefully curated to meet the highest standards of quality and style.</p>",
+        "heading_size": 36,
+        "text_size": 16,
+        "image_border_radius": 8,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "about_values": {
+      "type": "about-values",
+      "settings": {
+        "heading": "Our Values",
+        "heading_size": 36,
+        "title_size": 20,
+        "text_size": 16,
+        "card_border_radius": 8,
+        "icon_background": "#000000",
+        "icon_color": "#ffffff",
+        "padding_top": 64,
+        "padding_bottom": 64
+      },
+      "blocks": {
+        "value_1": {
+          "type": "value",
+          "settings": {
+            "icon": "fas fa-award",
+            "title": "Quality First",
+            "text": "We source only the finest materials and maintain rigorous quality standards to ensure every fabric meets our high expectations."
+          }
+        },
+        "value_2": {
+          "type": "value",
+          "settings": {
+            "icon": "fas fa-leaf",
+            "title": "Sustainability",
+            "text": "We're committed to sustainable practices and offer eco-friendly fabric options that are kind to the environment."
+          }
+        },
+        "value_3": {
+          "type": "value",
+          "settings": {
+            "icon": "fas fa-heart",
+            "title": "Customer Focus",
+            "text": "Your satisfaction is our priority. We provide exceptional customer service and support throughout your fabric journey."
+          }
+        }
+      },
+      "block_order": [
+        "value_1",
+        "value_2",
+        "value_3"
+      ]
+    },
+    "about_features": {
+      "type": "about-features",
+      "settings": {
+        "heading": "Why Choose Detailory?",
+        "heading_size": 36,
+        "title_size": 18,
+        "text_size": 16,
+        "icon_size": 24,
+        "icon_color": "#000000",
+        "background_color": "#f3f3f3",
+        "border_radius": 8,
+        "padding_top": 48,
+        "padding_bottom": 48
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Premium Quality Fabrics",
+            "text": "Every fabric is carefully selected and tested to ensure premium quality and durability."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Wide Variety",
+            "text": "From natural to synthetic, we offer an extensive range of fabrics for every need."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Competitive Prices",
+            "text": "Get premium quality fabrics at competitive prices without compromising on quality."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Fast Shipping",
+            "text": "Quick and reliable shipping to get your fabrics to you as soon as possible."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Expert Support",
+            "text": "Our team of fabric experts is always ready to help you find the perfect material."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Easy Returns",
+            "text": "Hassle-free returns if you're not completely satisfied with your purchase."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ]
+    },
+    "about_cta": {
+      "type": "about-cta",
+      "settings": {
+        "heading": "Our Team",
+        "text": "Our dedicated team of fabric experts, designers, and customer service professionals work together to bring you the best fabric shopping experience.",
+        "button_text": "Contact Us",
+        "button_link": "/pages/contact",
+        "heading_size": 36,
+        "text_size": 16,
+        "button_border_radius": 8,
+        "button_color": "#000000",
+        "button_text_color": "#ffffff",
+        "button_hover_color": "#1f2937",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "about_hero",
+    "about_story",
+    "about_values",
+    "about_features",
+    "about_cta"
+  ]
+}
+

@@ -1,0 +1,133 @@
+{%- comment -%}
+  Pagination snippet - Displays pagination controls
+  
+  Parameters:
+  - paginate: Paginate object from {% paginate %} tag (required)
+  - pagination_class: CSS class for pagination container (optional, default: 'pagination')
+  - link_class: CSS class for pagination links (optional, default: 'pagination__link')
+  - number_class: CSS class for page numbers (optional, default: 'pagination__number')
+  - prev_class: CSS class for previous link (optional, default: 'pagination__link--prev')
+  - next_class: CSS class for next link (optional, default: 'pagination__link--next')
+  - active_class: CSS class for active page (optional, default: 'pagination__number--active')
+  - disabled_class: CSS class for disabled links (optional, default: 'pagination__link--disabled')
+  - ellipsis_class: CSS class for ellipsis (optional, default: 'pagination__number--ellipsis')
+  - border_radius: Border radius for pagination elements (optional, default: 8)
+{%- endcomment -%}
+
+{%- liquid
+  assign pagination_class = pagination_class | default: 'pagination'
+  assign link_class = link_class | default: 'pagination__link'
+  assign number_class = number_class | default: 'pagination__number'
+  assign prev_class = prev_class | default: 'pagination__link--prev'
+  assign next_class = next_class | default: 'pagination__link--next'
+  assign active_class = active_class | default: 'pagination__number--active'
+  assign disabled_class = disabled_class | default: 'pagination__link--disabled'
+  assign ellipsis_class = ellipsis_class | default: 'pagination__number--ellipsis'
+  assign border_radius = border_radius | default: 8
+-%}
+
+{%- if paginate.pages > 1 -%}
+  <nav class="{{ pagination_class }}" aria-label="Pagination" style="--pagination-border-radius: {{ border_radius }}px;">
+    {%- if paginate.previous -%}
+      <a 
+        href="{{ paginate.previous.url }}" 
+        class="{{ link_class }} {{ prev_class }}"
+        aria-label="{{ 'general.pagination.previous' | t }}"
+      >
+        {{ 'general.pagination.previous' | t }}
+      </a>
+    {%- else -%}
+      <span class="{{ link_class }} {{ prev_class }} {{ disabled_class }}">
+        {{ 'general.pagination.previous' | t }}
+      </span>
+    {%- endif -%}
+
+    <div class="{{ pagination_class }}__numbers">
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}
+          <a href="{{ part.url }}" class="{{ number_class }}">{{ part.title }}</a>
+        {%- else -%}
+          {%- if part.title == paginate.current_page -%}
+            <span class="{{ number_class }} {{ active_class }}">{{ part.title }}</span>
+          {%- else -%}
+            <span class="{{ number_class }} {{ ellipsis_class }}">{{ part.title }}</span>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.next -%}
+      <a 
+        href="{{ paginate.next.url }}" 
+        class="{{ link_class }} {{ next_class }}"
+        aria-label="{{ 'general.pagination.next' | t }}"
+      >
+        {{ 'general.pagination.next' | t }}
+      </a>
+    {%- else -%}
+      <span class="{{ link_class }} {{ next_class }} {{ disabled_class }}">
+        {{ 'general.pagination.next' | t }}
+      </span>
+    {%- endif -%}
+  </nav>
+{%- endif -%}
+
+<style>
+  .{{ pagination_class }} {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .{{ link_class }} {
+    padding: 0.5rem 1rem;
+    border: 2px solid #d1d5db;
+    border-radius: var(--pagination-border-radius, {{ border_radius }}px);
+    background: #ffffff;
+    color: #374151;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+  }
+  .{{ link_class }}:hover:not(.{{ disabled_class }}) {
+    border-color: #000000;
+    color: #000000;
+  }
+  .{{ disabled_class }} {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .{{ pagination_class }}__numbers {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .{{ number_class }} {
+    min-width: 2.5rem;
+    padding: 0.5rem;
+    text-align: center;
+    border: 2px solid #d1d5db;
+    border-radius: var(--pagination-border-radius, {{ border_radius }}px);
+    background: #ffffff;
+    color: #374151;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+    display: inline-block;
+  }
+  .{{ number_class }}:hover {
+    border-color: #000000;
+    color: #000000;
+  }
+  .{{ active_class }} {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+  }
+  .{{ ellipsis_class }} {
+    border: none;
+    background: transparent;
+    cursor: default;
+  }
+</style>
+

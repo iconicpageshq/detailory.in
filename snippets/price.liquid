@@ -1,0 +1,38 @@
+{%- comment -%}
+  Price snippet - Displays product or variant price with compare-at-price support
+  
+  Parameters:
+  - price: The price to display (product.price, variant.price, etc.)
+  - compare_at_price: The compare-at price (product.compare_at_price, variant.compare_at_price, etc.)
+  - price_class: CSS class for the price container (optional)
+  - sale_class: CSS class for sale price (optional)
+  - compare_class: CSS class for compare price (optional)
+  - regular_class: CSS class for regular price (optional)
+  - show_unit_price: Boolean to show unit price if available (optional, default: false)
+  - unit_price: Unit price object (optional)
+  - unit_price_measurement: Unit price measurement object (optional)
+{%- endcomment -%}
+
+{%- liquid
+  assign price_class = price_class | default: 'price'
+  assign sale_class = sale_class | default: 'price--sale'
+  assign compare_class = compare_class | default: 'price--compare'
+  assign regular_class = regular_class | default: 'price--regular'
+  assign show_unit_price = show_unit_price | default: false
+-%}
+
+<div class="{{ price_class }}">
+  {%- if compare_at_price > price -%}
+    <span class="{{ sale_class }}">{{ price | money }}</span>
+    <span class="{{ compare_class }}">{{ compare_at_price | money }}</span>
+  {%- else -%}
+    <span class="{{ regular_class }}">{{ price | money }}</span>
+  {%- endif -%}
+  
+  {%- if show_unit_price and unit_price and unit_price_measurement -%}
+    <span class="{{ price_class }}__unit">
+      {{ unit_price | money }} / {{ unit_price_measurement.reference_value }}{{ unit_price_measurement.reference_unit }}
+    </span>
+  {%- endif -%}
+</div>
+

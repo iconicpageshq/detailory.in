@@ -1,0 +1,251 @@
+<div class="about-features section-{{ section.id }}" id="shopify-section-{{ section.id }}">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="about-features__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <div class="about-features__grid">
+      {%- for block in section.blocks -%}
+        <div class="about-features__item" {{ block.shopify_attributes }}>
+          <div class="about-features__icon">
+            <i class="{{ block.settings.icon }}"></i>
+          </div>
+          <div class="about-features__content">
+            {%- if block.settings.title != blank -%}
+              <h4 class="about-features__title">{{ block.settings.title }}</h4>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="about-features__text">{{ block.settings.text }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .about-features {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    background: {{ section.settings.background_color }};
+    border-radius: {{ section.settings.border_radius }}px;
+  }
+  .about-features__heading {
+    font-size: {{ section.settings.heading_size }}px;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #111827;
+  }
+  .about-features__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .about-features__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .about-features__item {
+    display: flex;
+    gap: 1rem;
+  }
+  .about-features__icon {
+    flex-shrink: 0;
+  }
+  .about-features__icon i {
+    font-size: {{ section.settings.icon_size }}px;
+    color: {{ section.settings.icon_color }};
+  }
+  .about-features__title {
+    font-size: {{ section.settings.title_size }}px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #111827;
+  }
+  .about-features__text {
+    font-size: {{ section.settings.text_size }}px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "About Features",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Choose Detailory?"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading font size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title font size",
+      "min": 16,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text font size",
+      "min": 14,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f3f3f3"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon class (Font Awesome)",
+          "default": "fas fa-check-circle"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Premium Quality Fabrics"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Every fabric is carefully selected and tested to ensure premium quality and durability."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Premium Quality Fabrics",
+            "text": "Every fabric is carefully selected and tested to ensure premium quality and durability."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Wide Variety",
+            "text": "From natural to synthetic, we offer an extensive range of fabrics for every need."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Competitive Prices",
+            "text": "Get premium quality fabrics at competitive prices without compromising on quality."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Fast Shipping",
+            "text": "Quick and reliable shipping to get your fabrics to you as soon as possible."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Expert Support",
+            "text": "Our team of fabric experts is always ready to help you find the perfect material."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "fas fa-check-circle",
+            "title": "Easy Returns",
+            "text": "Hassle-free returns if you're not completely satisfied with your purchase."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,321 @@
+{
+  "sections": {
+    "hero_banner": {
+      "type": "hero-banner",
+      "settings": {
+        "show_desktop_slider": true,
+        "show_mobile_slider": true,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "slide_width": 350,
+        "slide_height": 400,
+        "slide_spacing": 24,
+        "mobile_slide_width": 220,
+        "mobile_slide_spacing": 12,
+        "autoplay_delay": 3500,
+        "border_radius": 8,
+        "heading_size": 32,
+        "button_color": "#000000",
+        "button_text_color": "#ffffff"
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "heading": "Summer Collection",
+            "text": "Lightweight fabrics for warm weather",
+            "button_text": "Shop Now",
+            "link": "/collections/summer"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "heading": "Winter Collection",
+            "text": "Warm & cozy fabrics for cold days",
+            "button_text": "Shop Now",
+            "link": "/collections/winter"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "heading": "Premium Collection",
+            "text": "Luxury fabrics for special occasions",
+            "button_text": "Shop Now",
+            "link": "/collections/premium"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ]
+    },
+    "featured_collections": {
+      "type": "featured-collections",
+      "settings": {
+        "heading": "Top Categories",
+        "subheading": "",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "heading_alignment": "left",
+        "heading_size": 32,
+        "heading_spacing": 24,
+        "item_size": 176,
+        "item_spacing": 16,
+        "title_size": 16,
+        "button_text": "View All Collections",
+        "button_link": "/collections",
+        "button_color": "#000000",
+        "button_text_color": "#ffffff"
+      },
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "title": "Cotton",
+            "link": "/collections/cotton"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "title": "Silk",
+            "link": "/collections/silk"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "title": "Wool",
+            "link": "/collections/wool"
+          }
+        },
+        "collection_4": {
+          "type": "collection",
+          "settings": {
+            "title": "Linen",
+            "link": "/collections/linen"
+          }
+        },
+        "collection_5": {
+          "type": "collection",
+          "settings": {
+            "title": "Polyester",
+            "link": "/collections/polyester"
+          }
+        },
+        "collection_6": {
+          "type": "collection",
+          "settings": {
+            "title": "Rayon",
+            "link": "/collections/rayon"
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2",
+        "collection_3",
+        "collection_4",
+        "collection_5",
+        "collection_6"
+      ]
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "New Fabric Collections",
+        "subheading": "",
+        "collection": "",
+        "products_to_show": 6,
+        "view_all_text": "View All Products",
+        "button_link": "/collections/all",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "heading_alignment": "left",
+        "heading_size": 32,
+        "heading_spacing": 24,
+        "columns_mobile": "2",
+        "columns_tablet": "3",
+        "columns_desktop": "6",
+        "item_spacing": 24,
+        "image_height": 300,
+        "border_radius": 8,
+        "show_description": true,
+        "description_words": 15,
+        "show_add_to_cart": true,
+        "button_text": "Add to Cart",
+        "sale_badge_text": "New",
+        "badge_color": "#000000",
+        "badge_text_color": "#ffffff",
+        "button_color": "#000000",
+        "button_text_color": "#ffffff",
+        "button_hover_color": "#1f2937"
+      }
+    },
+    "collection_banner": {
+      "type": "collection-banner",
+      "settings": {
+        "heading": "New Collection",
+        "layout": "3-column",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "heading_alignment": "left",
+        "heading_size": 32,
+        "heading_spacing": 24,
+        "item_spacing": 24,
+        "border_radius": 8,
+        "item_heading_size": 32,
+        "item_text_size": 16,
+        "button_color": "#000000",
+        "button_text_color": "#ffffff"
+      },
+      "blocks": {
+        "banner_1": {
+          "type": "banner",
+          "settings": {
+            "size": "small",
+            "heading": "Summer Collection",
+            "text": "Lightweight fabrics for warm weather",
+            "button_text": "Shop Now",
+            "link": "/collections/summer"
+          }
+        },
+        "banner_2": {
+          "type": "banner",
+          "settings": {
+            "size": "small",
+            "heading": "Winter Collection",
+            "text": "Warm & cozy fabrics for cold days",
+            "button_text": "Shop Now",
+            "link": "/collections/winter"
+          }
+        },
+        "banner_3": {
+          "type": "banner",
+          "settings": {
+            "size": "large",
+            "heading": "Premium Collection",
+            "text": "Luxury fabrics for special occasions",
+            "button_text": "Shop Now",
+            "link": "/collections/premium"
+          }
+        }
+      },
+      "block_order": [
+        "banner_1",
+        "banner_2",
+        "banner_3"
+      ]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "What Our Customers Say",
+        "subheading": "Read testimonials from our satisfied customers",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "heading_alignment": "center",
+        "heading_size": 36,
+        "heading_spacing": 16,
+        "columns_mobile": "1",
+        "columns_tablet": "2",
+        "columns_desktop": "3",
+        "item_spacing": 24,
+        "card_padding": 24,
+        "border_radius": 8,
+        "text_size": 16,
+        "star_size": 18,
+        "author_image_size": 60,
+        "background_color": "#ffffff",
+        "heading_color": "#000000",
+        "subheading_color": "#6b7280",
+        "card_background": "#ffffff",
+        "text_color": "#374151",
+        "star_color": "#fbbf24",
+        "author_name_color": "#000000",
+        "author_role_color": "#6b7280",
+        "card_shadow": "0 2px 8px rgba(0,0,0,0.1)"
+      },
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "text": "This is an amazing product! I highly recommend it to everyone.",
+            "show_stars": true,
+            "author": "John Doe",
+            "role": "Customer"
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "text": "Excellent quality and fast shipping. Very satisfied with my purchase!",
+            "show_stars": true,
+            "author": "Jane Smith",
+            "role": "Customer"
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "text": "The best fabric store I've ever shopped from. Highly recommended!",
+            "show_stars": true,
+            "author": "Mike Johnson",
+            "role": "Customer"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Subscribe to Our Newsletter",
+        "text": "Get the latest updates on new products and upcoming sales",
+        "placeholder": "Enter your email",
+        "button_text": "Subscribe",
+        "success_message": "Thanks for subscribing!",
+        "layout": "row",
+        "image_width": 50,
+        "max_width": 1000,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "text_alignment": "center",
+        "heading_size": 32,
+        "text_size": 16,
+        "input_border_radius": 4,
+        "button_border_radius": 4,
+        "border_radius": 8,
+        "show_social_icons": false,
+        "social_icon_size": 20,
+        "background_color": "#f3f3f3",
+        "heading_color": "#000000",
+        "text_color": "#374151",
+        "input_border_color": "#d1d5db",
+        "button_color": "#000000",
+        "button_text_color": "#ffffff",
+        "button_hover_color": "#1f2937",
+        "success_color": "#10b981",
+        "error_color": "#ef4444",
+        "social_icon_color": "#6b7280"
+      }
+    }
+  },
+  "order": [
+    "hero_banner",
+    "featured_collections",
+    "featured_products",
+    "collection_banner",
+    "testimonials",
+    "newsletter"
+  ]
+}
+

@@ -1,0 +1,111 @@
+{%- comment -%}
+  Product Card snippet - Displays a product card with image, title, price, and add to cart
+  
+  Parameters:
+  - product: Product object (required)
+  - show_vendor: Boolean to show vendor (optional, default: false)
+  - show_description: Boolean to show description (optional, default: false)
+  - description_words: Number of words for description truncation (optional, default: 15)
+  - show_add_to_cart: Boolean to show add to cart button (optional, default: true)
+  - button_text: Add to cart button text (optional, default: "Add to Cart")
+  - show_badge: Boolean to show sale/new badge (optional, default: true)
+  - sale_badge_text: Sale badge text (optional, default: "OFF")
+  - new_badge_text: New badge text (optional, default: "New")
+  - card_class: CSS class for the card container (optional)
+  - image_class: CSS class for the image wrapper (optional)
+  - title_class: CSS class for the title (optional)
+  - price_class: CSS class for the price container (optional)
+  - image_size: Image size for product image (optional, default: 400)
+{%- endcomment -%}
+
+{%- liquid
+  assign show_vendor = show_vendor | default: false
+  assign show_description = show_description | default: false
+  assign description_words = description_words | default: 15
+  assign show_add_to_cart = show_add_to_cart | default: true
+  assign button_text = button_text | default: 'Add to Cart'
+  assign show_badge = show_badge | default: true
+  assign sale_badge_text = sale_badge_text | default: 'OFF'
+  assign new_badge_text = new_badge_text | default: 'New'
+  assign card_class = card_class | default: 'product-card'
+  assign image_class = image_class | default: 'product-card__image-wrapper'
+  assign title_class = title_class | default: 'product-card__title'
+  assign price_class = price_class | default: 'product-card__price'
+  assign image_size = image_size | default: 400
+-%}
+
+<div class="{{ card_class }}">
+  <a href="{{ product.url }}" class="{{ card_class }}-link">
+    <div class="{{ image_class }}">
+      {%- if product.featured_image != blank -%}
+        <img 
+          src="{{ product.featured_image | image_url: width: image_size }}"
+          alt="{{ product.featured_image.alt | default: product.title }}"
+          class="{{ card_class }}__image"
+          loading="lazy"
+          width="{{ image_size }}"
+          height="{{ image_size }}"
+        >
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: card_class | append: '__placeholder' }}
+      {%- endif -%}
+      
+      {%- if show_badge -%}
+        {%- if product.compare_at_price > product.price -%}
+          {%- assign discount = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+          <span class="{{ card_class }}__badge {{ card_class }}__badge--sale">
+            {{ discount }}% {{ sale_badge_text }}
+          </span>
+        {%- elsif product.tags contains 'new' or product.tags contains 'New' -%}
+          <span class="{{ card_class }}__badge {{ card_class }}__badge--new">
+            {{ new_badge_text }}
+          </span>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    
+    <div class="{{ card_class }}__info">
+      {%- if show_vendor and product.vendor != blank -%}
+        <p class="{{ card_class }}__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+      
+      <h3 class="{{ title_class }}">{{ product.title }}</h3>
+      
+      {%- if show_description and product.description != blank -%}
+        <p class="{{ card_class }}__description">
+          {{ product.description | strip_html | truncatewords: description_words }}
+        </p>
+      {%- endif -%}
+      
+      <div class="{{ price_class }}">
+        {%- render 'price', 
+          price: product.price, 
+          compare_at_price: product.compare_at_price,
+          price_class: price_class,
+          sale_class: price_class | append: '--sale',
+          compare_class: price_class | append: '--compare',
+          regular_class: price_class | append: '--regular'
+        -%}
+      </div>
+      
+      {%- if show_add_to_cart -%}
+        <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" class="{{ card_class }}__form">
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button 
+            type="submit" 
+            name="add" 
+            class="{{ card_class }}__button"
+            {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+          >
+            {%- if product.selected_or_first_available_variant.available -%}
+              {{ button_text }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </button>
+        </form>
+      {%- endif -%}
+    </div>
+  </a>
+</div>
+

@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "product_main": {
+      "type": "product-main",
+      "settings": {
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "show_breadcrumb": true,
+        "show_vendor": true,
+        "title_size": 36,
+        "price_size": 24,
+        "sale_badge_text": "OFF",
+        "show_reviews": true,
+        "review_text": "(4.5) | 128 Reviews",
+        "show_description": true,
+        "description_heading": "Description",
+        "quantity_label": "Quantity (per meter)",
+        "button_text": "Add to Cart",
+        "show_buy_now": false,
+        "buy_now_text": "Buy Now",
+        "show_additional_info": true,
+        "info_shipping_title": "Free Shipping",
+        "info_shipping": "On orders above ₹500",
+        "info_returns_title": "Easy Returns",
+        "info_returns": "7 days return policy",
+        "info_quality_title": "Quality Assured",
+        "info_quality": "100% authentic fabrics",
+        "show_product_details": true,
+        "details_heading": "Fabric Details",
+        "image_border_radius": 8,
+        "thumbnail_border_radius": 8,
+        "variant_border_radius": 4,
+        "quantity_border_radius": 8,
+        "button_border_radius": 8,
+        "info_border_radius": 8,
+        "badge_color": "#fee2e2",
+        "badge_text_color": "#dc2626",
+        "button_color": "#000000",
+        "button_text_color": "#ffffff",
+        "button_hover_color": "#1f2937"
+      }
+    }
+  },
+  "order": [
+    "product_main"
+  ]
+}
+

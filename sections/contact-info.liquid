@@ -1,0 +1,200 @@
+<div class="contact-info section-{{ section.id }}" id="shopify-section-{{ section.id }}">
+  <div class="container">
+    <div class="contact-info__grid">
+      {%- for block in section.blocks -%}
+        <div class="contact-info__item" {{ block.shopify_attributes }}>
+          <div class="contact-info__icon">
+            <i class="{{ block.settings.icon }}"></i>
+          </div>
+          {%- if block.settings.title != blank -%}
+            <h3 class="contact-info__title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <div class="contact-info__text">{{ block.settings.text }}</div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .contact-info {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+  .contact-info__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  @media (min-width: 1024px) {
+    .contact-info__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .contact-info__item {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: {{ section.settings.card_border_radius }}px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .contact-info__icon {
+    width: 4rem;
+    height: 4rem;
+    background: {{ section.settings.icon_background }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+  .contact-info__icon i {
+    font-size: 1.5rem;
+    color: {{ section.settings.icon_color }};
+  }
+  .contact-info__title {
+    font-size: {{ section.settings.title_size }}px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #111827;
+  }
+  .contact-info__text {
+    font-size: {{ section.settings.text_size }}px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+  .contact-info__text p {
+    margin-bottom: 0.25rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Contact Info",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title font size",
+      "min": 18,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text font size",
+      "min": 14,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card border radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "icon_background",
+      "label": "Icon background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "info",
+      "name": "Contact Info",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon class (Font Awesome)",
+          "default": "fas fa-phone"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Phone"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>+1 234 567 890</p><p>+1 234 567 891</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Info",
+      "blocks": [
+        {
+          "type": "info",
+          "settings": {
+            "icon": "fas fa-phone",
+            "title": "Phone",
+            "text": "<p>+1 234 567 890</p><p>+1 234 567 891</p>"
+          }
+        },
+        {
+          "type": "info",
+          "settings": {
+            "icon": "fas fa-envelope",
+            "title": "Email",
+            "text": "<p>support@detailory.com</p><p>info@detailory.com</p>"
+          }
+        },
+        {
+          "type": "info",
+          "settings": {
+            "icon": "fas fa-map-marker-alt",
+            "title": "Address",
+            "text": "<p>123 Fabric Street</p><p>Mumbai, India 400001</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

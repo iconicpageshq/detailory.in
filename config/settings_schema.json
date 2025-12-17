@@ -1,0 +1,1127 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Detailory",
+    "theme_version": "1.0.0",
+    "theme_author": "Detailory",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Logo settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Upload your store logo. Recommended size: 200x50px"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "default": 150
+      },
+      {
+        "type": "text",
+        "id": "logo_text",
+        "label": "Logo text (fallback)",
+        "default": "Detailory",
+        "info": "Displayed if no logo image is uploaded"
+      },
+      {
+        "type": "range",
+        "id": "logo_font_size",
+        "label": "Logo text font size",
+        "min": 16,
+        "max": 48,
+        "step": 2,
+        "unit": "px",
+        "default": 24
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Primary colors"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary color",
+        "default": "#000000",
+        "info": "Used for buttons, links, and primary elements"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_hover",
+        "label": "Primary hover color",
+        "default": "#1f2937",
+        "info": "Hover state for primary elements"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_text",
+        "label": "Primary text color",
+        "default": "#ffffff",
+        "info": "Text color on primary background"
+      },
+      {
+        "type": "header",
+        "content": "Secondary colors"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Secondary color",
+        "default": "#6b7280",
+        "info": "Used for secondary buttons and elements"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary_hover",
+        "label": "Secondary hover color",
+        "default": "#4b5563",
+        "info": "Hover state for secondary elements"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary_text",
+        "label": "Secondary text color",
+        "default": "#ffffff",
+        "info": "Text color on secondary background"
+      },
+      {
+        "type": "header",
+        "content": "Text colors"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text color",
+        "default": "#111827",
+        "info": "Main text color"
+      },
+      {
+        "type": "color",
+        "id": "color_text_secondary",
+        "label": "Secondary text color",
+        "default": "#6b7280",
+        "info": "Used for descriptions and secondary text"
+      },
+      {
+        "type": "color",
+        "id": "color_text_light",
+        "label": "Light text color",
+        "default": "#9ca3af",
+        "info": "Used for muted text and placeholders"
+      },
+      {
+        "type": "header",
+        "content": "Background colors"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background color",
+        "default": "#ffffff",
+        "info": "Main background color"
+      },
+      {
+        "type": "color",
+        "id": "color_background_secondary",
+        "label": "Secondary background",
+        "default": "#f3f3f3",
+        "info": "Used for sections and cards"
+      },
+      {
+        "type": "color",
+        "id": "color_background_tertiary",
+        "label": "Tertiary background",
+        "default": "#f9fafb",
+        "info": "Used for subtle backgrounds"
+      },
+      {
+        "type": "header",
+        "content": "Border colors"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Border color",
+        "default": "#e5e7eb",
+        "info": "Default border color"
+      },
+      {
+        "type": "color",
+        "id": "color_border_light",
+        "label": "Light border color",
+        "default": "#f3f4f6",
+        "info": "Subtle border color"
+      },
+      {
+        "type": "header",
+        "content": "Accent colors"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale badge color",
+        "default": "#dc2626",
+        "info": "Color for sale badges and discounts"
+      },
+      {
+        "type": "color",
+        "id": "color_sale_background",
+        "label": "Sale badge background",
+        "default": "#fee2e2",
+        "info": "Background color for sale badges"
+      },
+      {
+        "type": "color",
+        "id": "color_success",
+        "label": "Success color",
+        "default": "#10b981",
+        "info": "Used for success messages"
+      },
+      {
+        "type": "color",
+        "id": "color_error",
+        "label": "Error color",
+        "default": "#ef4444",
+        "info": "Used for error messages"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Font families"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font",
+        "default": "assistant_n4",
+        "info": "Font for headings (H1, H2, H3, etc.)"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "assistant_n4",
+        "info": "Font for body text and paragraphs"
+      },
+      {
+        "type": "header",
+        "content": "Font sizes"
+      },
+      {
+        "type": "range",
+        "id": "font_size_base",
+        "label": "Base font size",
+        "min": 12,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 16,
+        "info": "Base font size for body text"
+      },
+      {
+        "type": "range",
+        "id": "font_size_h1",
+        "label": "H1 font size",
+        "min": 24,
+        "max": 64,
+        "step": 2,
+        "unit": "px",
+        "default": 48
+      },
+      {
+        "type": "range",
+        "id": "font_size_h2",
+        "label": "H2 font size",
+        "min": 20,
+        "max": 48,
+        "step": 2,
+        "unit": "px",
+        "default": 36
+      },
+      {
+        "type": "range",
+        "id": "font_size_h3",
+        "label": "H3 font size",
+        "min": 18,
+        "max": 32,
+        "step": 1,
+        "unit": "px",
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "font_size_h4",
+        "label": "H4 font size",
+        "min": 16,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "type": "header",
+        "content": "Font weights"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_heading",
+        "label": "Heading font weight",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "500",
+            "label": "Medium"
+          },
+          {
+            "value": "600",
+            "label": "Semi-bold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          }
+        ],
+        "default": "700"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_body",
+        "label": "Body font weight",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "500",
+            "label": "Medium"
+          },
+          {
+            "value": "600",
+            "label": "Semi-bold"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "header",
+        "content": "Line height"
+      },
+      {
+        "type": "range",
+        "id": "line_height_body",
+        "label": "Body line height",
+        "min": 1.2,
+        "max": 2.0,
+        "step": 0.1,
+        "default": 1.6,
+        "info": "Line height multiplier for body text"
+      },
+      {
+        "type": "range",
+        "id": "line_height_heading",
+        "label": "Heading line height",
+        "min": 1.0,
+        "max": 1.8,
+        "step": 0.1,
+        "default": 1.2,
+        "info": "Line height multiplier for headings"
+      }
+    ]
+  },
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Header layout"
+      },
+      {
+        "type": "select",
+        "id": "header_layout",
+        "label": "Header layout",
+        "options": [
+          {
+            "value": "inline",
+            "label": "Inline (logo, menu, icons on one line)"
+          },
+          {
+            "value": "stacked",
+            "label": "Stacked (logo on top, menu below)"
+          },
+          {
+            "value": "centered",
+            "label": "Centered (logo centered, menu below)"
+          }
+        ],
+        "default": "inline"
+      },
+      {
+        "type": "checkbox",
+        "id": "header_sticky",
+        "label": "Sticky header",
+        "default": true,
+        "info": "Header stays at top when scrolling"
+      },
+      {
+        "type": "checkbox",
+        "id": "header_show_top_bar",
+        "label": "Show top bar",
+        "default": true,
+        "info": "Display top announcement bar"
+      },
+      {
+        "type": "header",
+        "content": "Top bar settings"
+      },
+      {
+        "type": "text",
+        "id": "top_bar_text",
+        "label": "Top bar text",
+        "default": "Free shipping on orders above ₹500"
+      },
+      {
+        "type": "color",
+        "id": "top_bar_background",
+        "label": "Top bar background",
+        "default": "#f3f3f3"
+      },
+      {
+        "type": "color",
+        "id": "top_bar_text_color",
+        "label": "Top bar text color",
+        "default": "#6b7280"
+      },
+      {
+        "type": "header",
+        "content": "Header colors"
+      },
+      {
+        "type": "color",
+        "id": "header_background",
+        "label": "Header background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "header_text_color",
+        "label": "Header text color",
+        "default": "#111827"
+      },
+      {
+        "type": "color",
+        "id": "header_border_color",
+        "label": "Header border color",
+        "default": "#e5e7eb"
+      },
+      {
+        "type": "header",
+        "content": "Navigation"
+      },
+      {
+        "type": "select",
+        "id": "menu_alignment",
+        "label": "Menu alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "left"
+      },
+      {
+        "type": "range",
+        "id": "menu_font_size",
+        "label": "Menu font size",
+        "min": 12,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "default": 14
+      },
+      {
+        "type": "select",
+        "id": "menu_font_weight",
+        "label": "Menu font weight",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "500",
+            "label": "Medium"
+          },
+          {
+            "value": "600",
+            "label": "Semi-bold"
+          }
+        ],
+        "default": "500"
+      }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Footer content"
+      },
+      {
+        "type": "image_picker",
+        "id": "footer_logo",
+        "label": "Footer logo",
+        "info": "Optional logo for footer (uses header logo if not set)"
+      },
+      {
+        "type": "richtext",
+        "id": "footer_description",
+        "label": "Footer description",
+        "default": "<p>Your trusted partner for premium quality fabrics.</p>"
+      },
+      {
+        "type": "text",
+        "id": "footer_copyright",
+        "label": "Copyright text",
+        "default": "© 2024 Detailory. All rights reserved."
+      },
+      {
+        "type": "header",
+        "content": "Footer layout"
+      },
+      {
+        "type": "range",
+        "id": "footer_columns",
+        "label": "Number of columns",
+        "min": 2,
+        "max": 6,
+        "step": 1,
+        "default": 4,
+        "info": "Number of menu columns in footer"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_newsletter",
+        "label": "Show newsletter signup",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_social",
+        "label": "Show social media icons",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Social media links"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "social_twitter",
+        "label": "Twitter URL"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_linkedin",
+        "label": "LinkedIn URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube URL"
+      },
+      {
+        "type": "header",
+        "content": "Footer colors"
+      },
+      {
+        "type": "color",
+        "id": "footer_background",
+        "label": "Footer background",
+        "default": "#f3f3f3"
+      },
+      {
+        "type": "color",
+        "id": "footer_text_color",
+        "label": "Footer text color",
+        "default": "#374151"
+      },
+      {
+        "type": "color",
+        "id": "footer_heading_color",
+        "label": "Footer heading color",
+        "default": "#111827"
+      },
+      {
+        "type": "color",
+        "id": "footer_link_color",
+        "label": "Footer link color",
+        "default": "#6b7280"
+      },
+      {
+        "type": "color",
+        "id": "footer_link_hover_color",
+        "label": "Footer link hover color",
+        "default": "#000000"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Page width"
+      },
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Desktop page width",
+        "min": 1000,
+        "max": 1600,
+        "step": 100,
+        "default": 1200,
+        "unit": "px",
+        "info": "Maximum width of content on desktop"
+      },
+      {
+        "type": "range",
+        "id": "page_width_mobile",
+        "label": "Mobile page width",
+        "min": 90,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "default": 100,
+        "info": "Width of content on mobile devices"
+      },
+      {
+        "type": "header",
+        "content": "Spacing"
+      },
+      {
+        "type": "range",
+        "id": "spacing_sections",
+        "label": "Section spacing",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "default": 32,
+        "info": "Vertical spacing between sections"
+      },
+      {
+        "type": "range",
+        "id": "spacing_grid_horizontal",
+        "label": "Grid horizontal spacing",
+        "min": 0,
+        "max": 50,
+        "step": 2,
+        "unit": "px",
+        "default": 24,
+        "info": "Horizontal spacing in product/collection grids"
+      },
+      {
+        "type": "range",
+        "id": "spacing_grid_vertical",
+        "label": "Grid vertical spacing",
+        "min": 0,
+        "max": 50,
+        "step": 2,
+        "unit": "px",
+        "default": 24,
+        "info": "Vertical spacing in product/collection grids"
+      },
+      {
+        "type": "header",
+        "content": "Layout toggles"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_breadcrumbs",
+        "label": "Show breadcrumbs",
+        "default": true,
+        "info": "Display breadcrumb navigation on product and collection pages"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_back_to_top",
+        "label": "Show back to top button",
+        "default": true,
+        "info": "Display scroll-to-top button on pages"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable animations",
+        "default": true,
+        "info": "Enable GSAP animations and transitions"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_lazy_loading",
+        "label": "Enable lazy loading",
+        "default": true,
+        "info": "Lazy load images for better performance"
+      },
+      {
+        "type": "header",
+        "content": "Product page layout"
+      },
+      {
+        "type": "select",
+        "id": "product_image_layout",
+        "label": "Product image layout",
+        "options": [
+          {
+            "value": "stacked",
+            "label": "Stacked (image above info)"
+          },
+          {
+            "value": "side-by-side",
+            "label": "Side by side"
+          },
+          {
+            "value": "thumbnails-left",
+            "label": "Thumbnails on left"
+          },
+          {
+            "value": "thumbnails-bottom",
+            "label": "Thumbnails on bottom"
+          }
+        ],
+        "default": "side-by-side"
+      },
+      {
+        "type": "header",
+        "content": "Collection page layout"
+      },
+      {
+        "type": "range",
+        "id": "products_per_row_desktop",
+        "label": "Products per row (desktop)",
+        "min": 2,
+        "max": 6,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "products_per_row_tablet",
+        "label": "Products per row (tablet)",
+        "min": 2,
+        "max": 4,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "range",
+        "id": "products_per_row_mobile",
+        "label": "Products per row (mobile)",
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "default": 2
+      }
+    ]
+  },
+  {
+    "name": "Buttons",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Button style"
+      },
+      {
+        "type": "range",
+        "id": "buttons_border_radius",
+        "label": "Border radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 8
+      },
+      {
+        "type": "range",
+        "id": "buttons_border_thickness",
+        "label": "Border thickness",
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "unit": "px",
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "buttons_padding_horizontal",
+        "label": "Horizontal padding",
+        "min": 8,
+        "max": 48,
+        "step": 4,
+        "unit": "px",
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "buttons_padding_vertical",
+        "label": "Vertical padding",
+        "min": 8,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "buttons_font_size",
+        "label": "Font size",
+        "min": 12,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "select",
+        "id": "buttons_font_weight",
+        "label": "Font weight",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "500",
+            "label": "Medium"
+          },
+          {
+            "value": "600",
+            "label": "Semi-bold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          }
+        ],
+        "default": "600"
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Product card style"
+      },
+      {
+        "type": "range",
+        "id": "card_image_padding",
+        "label": "Image padding",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "card_corner_radius",
+        "label": "Corner radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 8
+      },
+      {
+        "type": "select",
+        "id": "card_text_alignment",
+        "label": "Text alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "left"
+      },
+      {
+        "type": "range",
+        "id": "card_border_thickness",
+        "label": "Border thickness",
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "unit": "px",
+        "default": 1
+      },
+      {
+        "type": "color",
+        "id": "card_border_color",
+        "label": "Border color",
+        "default": "#e5e7eb"
+      },
+      {
+        "type": "range",
+        "id": "card_shadow_opacity",
+        "label": "Shadow opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 0
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_hover_effect",
+        "label": "Show hover effect",
+        "default": true,
+        "info": "Image zoom and shadow on hover"
+      }
+    ]
+  },
+  {
+    "name": "Inputs",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Input style"
+      },
+      {
+        "type": "range",
+        "id": "inputs_border_radius",
+        "label": "Border radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 8
+      },
+      {
+        "type": "range",
+        "id": "inputs_border_thickness",
+        "label": "Border thickness",
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "unit": "px",
+        "default": 2
+      },
+      {
+        "type": "color",
+        "id": "inputs_border_color",
+        "label": "Border color",
+        "default": "#d1d5db"
+      },
+      {
+        "type": "color",
+        "id": "inputs_border_focus_color",
+        "label": "Border focus color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "inputs_background",
+        "label": "Background color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "range",
+        "id": "inputs_padding_horizontal",
+        "label": "Horizontal padding",
+        "min": 8,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "inputs_padding_vertical",
+        "label": "Vertical padding",
+        "min": 8,
+        "max": 16,
+        "step": 2,
+        "unit": "px",
+        "default": 12
+      }
+    ]
+  },
+  {
+    "name": "Badges",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Badge style"
+      },
+      {
+        "type": "range",
+        "id": "badge_corner_radius",
+        "label": "Corner radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "badge_padding_horizontal",
+        "label": "Horizontal padding",
+        "min": 4,
+        "max": 16,
+        "step": 2,
+        "unit": "px",
+        "default": 8
+      },
+      {
+        "type": "range",
+        "id": "badge_padding_vertical",
+        "label": "Vertical padding",
+        "min": 2,
+        "max": 8,
+        "step": 1,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "badge_font_size",
+        "label": "Font size",
+        "min": 10,
+        "max": 16,
+        "step": 1,
+        "unit": "px",
+        "default": 12
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cart settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_quantity_selector",
+        "label": "Show quantity selector",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_continue_shopping",
+        "label": "Show continue shopping link",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          {
+            "value": "page",
+            "label": "Cart page"
+          },
+          {
+            "value": "drawer",
+            "label": "Cart drawer"
+          }
+        ],
+        "default": "page",
+        "info": "How the cart is displayed"
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Search settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "search_show_suggestions",
+        "label": "Show search suggestions",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "search_results_per_page",
+        "label": "Results per page",
+        "min": 12,
+        "max": 48,
+        "step": 6,
+        "default": 24
+      },
+      {
+        "type": "checkbox",
+        "id": "search_show_product_images",
+        "label": "Show product images in results",
+        "default": true
+      }
+    ]
+  }
+]

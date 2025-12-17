@@ -1,0 +1,25 @@
+{%- comment -%}
+  Icon snippet - Renders Font Awesome icons
+  
+  Parameters:
+  - icon: Icon class (e.g., "fas fa-heart", "fab fa-facebook-f") (required)
+  - icon_size: Size of the icon (optional, default: 1rem)
+  - icon_color: Color of the icon (optional, default: currentColor)
+  - icon_class: Additional CSS classes (optional)
+  - aria_label: ARIA label for accessibility (optional)
+{%- endcomment -%}
+
+{%- liquid
+  assign icon_size = icon_size | default: '1rem'
+  assign icon_color = icon_color | default: 'currentColor'
+  assign icon_class = icon_class | default: ''
+  assign aria_label = aria_label | default: ''
+-%}
+
+<i 
+  class="{{ icon }} {{ icon_class }}"
+  style="font-size: {{ icon_size }}; color: {{ icon_color }};"
+  {% if aria_label != blank %}aria-label="{{ aria_label }}"{% endif %}
+  {% unless aria_label != blank %}aria-hidden="true"{% endunless %}
+></i>
+

@@ -1,0 +1,121 @@
+{
+  "sections": {
+    "contact_hero": {
+      "type": "contact-hero",
+      "settings": {
+        "title": "Get In Touch",
+        "description": "We'd love to hear from you. Send us a message and we'll respond as soon as possible.",
+        "title_size": 48,
+        "description_size": 20,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "contact_info": {
+      "type": "contact-info",
+      "settings": {
+        "title_size": 18,
+        "text_size": 16,
+        "card_border_radius": 8,
+        "icon_background": "#000000",
+        "icon_color": "#ffffff",
+        "padding_top": 48,
+        "padding_bottom": 48
+      },
+      "blocks": {
+        "info_1": {
+          "type": "info",
+          "settings": {
+            "icon": "fas fa-phone",
+            "title": "Phone",
+            "text": "<p>+1 234 567 890</p><p>+1 234 567 891</p>"
+          }
+        },
+        "info_2": {
+          "type": "info",
+          "settings": {
+            "icon": "fas fa-envelope",
+            "title": "Email",
+            "text": "<p>support@detailory.com</p><p>info@detailory.com</p>"
+          }
+        },
+        "info_3": {
+          "type": "info",
+          "settings": {
+            "icon": "fas fa-map-marker-alt",
+            "title": "Address",
+            "text": "<p>123 Fabric Street</p><p>Mumbai, India 400001</p>"
+          }
+        }
+      },
+      "block_order": [
+        "info_1",
+        "info_2",
+        "info_3"
+      ]
+    },
+    "contact_form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Send Us a Message",
+        "name_label": "Name",
+        "name_required": true,
+        "email_label": "Email",
+        "subject_label": "Subject",
+        "subject_required": true,
+        "message_label": "Message",
+        "button_text": "Send Message",
+        "success_message": "Thank you for your message. We'll get back to you soon!",
+        "hours_heading": "Business Hours",
+        "social_heading": "Follow Us",
+        "heading_size": 24,
+        "social_heading_size": 20,
+        "input_border_radius": 8,
+        "button_border_radius": 8,
+        "card_border_radius": 8,
+        "button_color": "#000000",
+        "button_text_color": "#ffffff",
+        "button_hover_color": "#1f2937",
+        "social_background": "#000000",
+        "social_color": "#ffffff",
+        "social_hover_background": "#1f2937",
+        "padding_top": 48,
+        "padding_bottom": 48
+      },
+      "blocks": {
+        "hours_1": {
+          "type": "hours",
+          "settings": {
+            "day": "Monday - Friday",
+            "time": "9:00 AM - 6:00 PM"
+          }
+        },
+        "hours_2": {
+          "type": "hours",
+          "settings": {
+            "day": "Saturday",
+            "time": "10:00 AM - 4:00 PM"
+          }
+        },
+        "hours_3": {
+          "type": "hours",
+          "settings": {
+            "day": "Sunday",
+            "time": "Closed"
+          }
+        }
+      },
+      "block_order": [
+        "hours_1",
+        "hours_2",
+        "hours_3"
+      ]
+    }
+  },
+  "order": [
+    "contact_hero",
+    "contact_info",
+    "contact_form"
+  ]
+}
+
